@@ -341,9 +341,14 @@ function estimatorPage(env, url) {
 <div class="resbox"><div class="badge" id="badge">National range</div><div class="out" id="out">$325–$700</div><div class="small" id="out2"></div><table class="bd" id="bd"></table><div id="loc2"></div><div class="acts" id="acts"><a class="btn" href="/states/">Find licensed septic companies →</a><a class="btn ol" href="/what-did-you-pay/">Share what you paid</a></div></div></div>`;
   const js = `<script>(()=>{const C=${JSON.stringify(COSTS)},SR=[${JSON.stringify(SRC_PUMP)},${JSON.stringify(SRC_SYS)}];const $=i=>document.getElementById(i),fm=n=>'$'+Number(n).toLocaleString('en-US'),rg=(a,b)=>b==null?fm(a)+'+':a===b?fm(a):fm(a)+'–'+fm(b),es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let P=null;
 const services={pump:'pumping',inspect:'inspection',repair:'repair',system:'install'};
+let lastQuoteZip='';
 function syncQuote(){
   const zip=$('zip').value.trim();
-  if(/^\\d{5}$/.test(zip)) $('lq-zip').value=zip;
+  const field=$('lq-zip');
+  if(!field.value || field.value===lastQuoteZip){
+    lastQuoteZip=/^\\d{5}$/.test(zip) ? zip : '';
+    field.value=lastQuoteZip;
+  }
   $('lq-svc').value=services[svc()];
   if(typeof window.gtag==='function') window.gtag('event','quote_cta_click',{placement:'estimator',service:services[svc()]});
 }
